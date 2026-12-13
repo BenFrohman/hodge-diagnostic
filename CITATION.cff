@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the repository and its exact commit."
+title: "hodge-diagnostic: the Prop-valued RationalCounterexample versus the Type-valued CE"
+type: software
+authors:
+  - family-names: Frohman
+    given-names: Benjamin Stanley
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+    affiliation: "Independent Researcher, Texas, United States"
+repository-code: "https://github.com/BenFrohman/hodge-diagnostic"
+url: "https://github.com/BenFrohman/hodge-diagnostic"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-13"
+keywords:
+  - Lean 4
+  - formal verification
+  - Hodge conjecture
+  - Prop versus Type
+  - proof irrelevance
+abstract: >-
+  A zero-dependency Lean 4 (v4.34.1) diagnostic of the exact type-theoretic difference
+  between the two shapes of a rational Hodge counterexample: the Prop-valued existential
+  RationalCounterexample and the Type-valued triple CE. It proves that the Prop form is a
+  subsingleton, that CE and the Prop form are logically equivalent, that extracting CE from
+  the Prop form is a classical choice step, and that a uniform extraction already implies
+  excluded middle (Diaconescu), with a toy instance showing the data in CE is real. Diagnostic
+  only: no counterexample fourfold or class is constructed, the Hodge conjecture is neither
+  proved nor disproved, and no claim is made on the Clay Millennium problem. All results are
+  kernel-checked with the standard axioms only (propext, Classical.choice, Quot.sound) and no sorry.
