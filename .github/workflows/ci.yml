@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install the pinned toolchain
+        run: |
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake --version
+
+      - name: Build (no warnings allowed)
+        run: |
+          lake build 2>&1 | tee build.log
+          if grep -E "warning|error" build.log; then echo "build log has warnings or errors"; exit 1; fi
+
+      - name: Verify axioms
+        run: lake env lean VerifyAxioms.lean | tee axioms.log
+
+      - name: Check for sorry, admit, native_decide, axiom declarations
+        run: bash scripts/check-banned.sh
+
+      - name: Verification certificate
+        run: |
+          {
+            echo "## Verification certificate"
+            echo ""
+            echo "- Commit: \`$GITHUB_SHA\`"
+            echo "- Toolchain: \`$(cat lean-toolchain)\` ($(lean --version))"
+            echo "- Dependencies: none (no Mathlib, no \`require\`)"
+            echo "- No sorry / admit / native_decide: confirmed by scripts/check-banned.sh"
+            echo ""
+            echo "### VerifyAxioms.lean output"
+            echo '\`\`\`'
+            cat axioms.log
+            echo '\`\`\`'
+          } >> "$GITHUB_STEP_SUMMARY"
