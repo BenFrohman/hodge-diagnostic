@@ -27,14 +27,36 @@ jobs:
           lean --version
           lake --version
 
-      - name: Create bundle directory
-        run: mkdir -p ci-bundle
+      - name: Create bundle directory (with lake-manifest.json and its SHA-256)
+        run: |
+          mkdir -p ci-bundle
+          sha256sum lake-manifest.json > lake-manifest.sha256
+          cat lake-manifest.sha256
+          cp lake-manifest.json lake-manifest.sha256 ci-bundle/
 
       - name: Build (no warnings allowed)
         run: |
           set -o pipefail
           lake build 2>&1 | tee ci-bundle/lake-build.log
           if grep -E "warning|error" ci-bundle/lake-build.log; then echo "build log has warnings or errors"; exit 1; fi
+
+      - name: Kernel replay (leanchecker)
+        run: |
+          set -o pipefail
+          {
+            echo "lean --version: $(lean --version)"
+            echo "lean-toolchain: $(cat lean-toolchain)"
+            tag="v$(sed -E 's/^leanprover\/lean4:v?//' lean-toolchain)"
+            echo "git ls-remote --tags https://github.com/leanprover/lean4checker $tag:"
+            tagline=$(git ls-remote --tags https://github.com/leanprover/lean4checker "refs/tags/$tag" || true)
+            if [ -n "$tagline" ]; then echo "$tagline"; else echo "(no standalone lean4checker tag $tag exists; using the leanchecker binary shipped inside the pinned toolchain, which is built from the same Lean commit)"; fi
+            echo "leanchecker: $(lake env which leanchecker)"
+            for m in HodgeDiagnostic HodgeDiagnostic.Basic HodgeDiagnostic.Extraction HodgeDiagnostic.Toy; do
+              lake env leanchecker "$m"
+              echo "[OK] leanchecker replayed $m"
+            done
+            echo "[PASS] leanchecker kernel replay: 4 modules"
+          } 2>&1 | tee ci-bundle/leanchecker.log
 
       - name: Verify axioms (VerifyAxioms.lean)
         run: |
@@ -43,29 +65,12 @@ jobs:
           if grep -q "\[FAIL\]" ci-bundle/verify-axioms.log; then echo "VerifyAxioms reported a failure"; exit 1; fi
           grep -q "\[PASS\] all targets: standard axioms only" ci-bundle/verify-axioms.log
 
-      - name: Double-check axioms (#print axioms via PrintAxioms.lean)
+      - name: Double-check axioms (#print axioms via PrintAxioms.lean, cross-checked against VerifyAxioms)
         run: |
           set -o pipefail
           lake env lean PrintAxioms.lean 2>&1 | tee ci-bundle/print-axioms.log
-          log=ci-bundle/print-axioms.log
-          status=0
-          if grep -Eqi "error|warning|sorryAx|unknown" "$log"; then
-            echo "[FAIL] #print axioms output contains an error, warning, or sorryAx"; status=1
-          fi
-          lines=$(grep -cE "^'[^']+' (does not depend on any axioms|depends on axioms: \[.*\])$" "$log" || true)
-          echo "#print axioms result lines: $lines (expected 16)"
-          if [ "$lines" -ne 16 ]; then echo "[FAIL] expected 16 #print axioms results"; status=1; fi
-          # every axiom named inside a "[...]" list must be one of the three standard axioms
-          bad=$(grep -oE "depends on axioms: \[.*\]" "$log" | sed -E 's/depends on axioms: \[//; s/\]$//' \
-                | tr ',' '\n' | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' | grep -v '^$' \
-                | grep -vxE "propext|Classical\.choice|Quot\.sound" || true)
-          if [ -n "$bad" ]; then echo "[FAIL] non-standard axioms found:"; echo "$bad"; status=1; fi
-          if [ "$status" -eq 0 ]; then
-            echo "[PASS] #print axioms double-check: 16 targets, standard axioms only, no sorryAx" | tee -a ci-bundle/print-axioms-check.log
-          else
-            echo "[FAIL] #print axioms double-check" | tee -a ci-bundle/print-axioms-check.log
-          fi
-          exit "$status"
+          python3 scripts/check_print_axioms.py VerifyAxioms.lean ci-bundle/verify-axioms.log ci-bundle/print-axioms.log 2>&1 | tee ci-bundle/print-axioms-check.log
+          grep -q "^\[PASS\] #print axioms cross-check" ci-bundle/print-axioms-check.log
 
       - name: Check for sorry, admit, native_decide, axiom declarations
         run: |
@@ -85,6 +90,12 @@ jobs:
             echo "lean --version: $(lean --version)"
             echo "Dependencies: none (no Mathlib, no require)"
             echo "Generated (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo ""
+            echo "=== lake-manifest.json sha256 (ci-bundle/lake-manifest.sha256) ==="
+            cat ci-bundle/lake-manifest.sha256 2>/dev/null || echo "(missing)"
+            echo ""
+            echo "=== leanchecker kernel replay (ci-bundle/leanchecker.log) ==="
+            cat ci-bundle/leanchecker.log 2>/dev/null || echo "(missing)"
             echo ""
             echo "=== lake build (ci-bundle/lake-build.log) ==="
             cat ci-bundle/lake-build.log 2>/dev/null || echo "(missing)"
@@ -122,7 +133,13 @@ jobs:
             echo "- Toolchain: \`$(cat lean-toolchain)\` ($(lean --version))"
             echo "- Dependencies: none (no Mathlib, no \`require\`)"
             echo "- Bundle artifact: \`lean-verification-bundle-${GITHUB_SHA}\`"
+            echo "- lake-manifest.json sha256: \`$(cut -d' ' -f1 ci-bundle/lake-manifest.sha256 2>/dev/null)\`"
             echo "- Job status: \`${{ job.status }}\`"
+            echo ""
+            echo "### leanchecker kernel replay"
+            echo '\`\`\`'
+            cat ci-bundle/leanchecker.log 2>/dev/null || echo "(missing)"
+            echo '\`\`\`'
             echo ""
             echo "### VerifyAxioms.lean output"
             echo '\`\`\`'
