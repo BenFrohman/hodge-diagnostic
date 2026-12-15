@@ -14,3 +14,5 @@ Repository: https://github.com/BenFrohman/hodge-diagnostic
 Prepared with AI assistance from Grok. Benjamin Stanley Frohman is the sole author.
 
 If you use this work, please cite the repository and its exact commit.
+
+Licensing: the Lean source code is Apache-2.0 (see LICENSE); the paper published on Zenodo (DOI 10.5281/zenodo.25224146) is CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
