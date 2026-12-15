@@ -5,6 +5,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.34.1-blueviolet.svg)](lean-toolchain)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-a6ce39.svg)](https://orcid.org/0009-0006-7068-3718)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25224146-blue.svg)](https://doi.org/10.5281/zenodo.25224146)
 
 Zero-dependency Lean 4 core package. It records, and proves, the exact type-theoretic difference between the two shapes of a rational Hodge counterexample: the `Prop`-valued existential `RationalCounterexample` and the `Type`-valued triple `CE`.
 
@@ -63,3 +64,9 @@ The exact commit of a checkout is `git rev-parse HEAD`. The verification certifi
 ## License
 
 Apache-2.0 (see `LICENSE` and `NOTICE`).
+
+The paper is licensed CC BY 4.0 (Zenodo record only; the repository tracks no paper).
+
+## Cite
+
+Benjamin Stanley Frohman, *Prop versus Type for a Schematic Rational Hodge Counterexample: A Kernel-Certified, Zero-Dependency Lean 4 Diagnostic*, Zenodo, 2026, DOI [10.5281/zenodo.25224146](https://doi.org/10.5281/zenodo.25224146). Source: https://github.com/BenFrohman/hodge-diagnostic, commit `5f73c21` (also cite the exact commit you use). See [CITATION.cff](CITATION.cff).

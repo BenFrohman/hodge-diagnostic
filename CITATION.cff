@@ -10,6 +10,7 @@ authors:
 repository-code: "https://github.com/BenFrohman/hodge-diagnostic"
 url: "https://github.com/BenFrohman/hodge-diagnostic"
 license: Apache-2.0
+doi: "10.5281/zenodo.25224146"
 version: "0.1.0"
 date-released: "2026-12-13"
 keywords:
