@@ -23,9 +23,15 @@ abstract: >-
   A zero-dependency Lean 4 (v4.34.1) diagnostic of the exact type-theoretic difference
   between the two shapes of a rational Hodge counterexample: the Prop-valued existential
   RationalCounterexample and the Type-valued triple CE. It proves that the Prop form is a
-  subsingleton, that CE and the Prop form are logically equivalent, that extracting CE from
-  the Prop form is a classical choice step, and that a uniform extraction already implies
-  excluded middle (Diaconescu), with a toy instance showing the data in CE is real. Diagnostic
-  only: no counterexample fourfold or class is constructed, the Hodge conjecture is neither
-  proved nor disproved, and no claim is made on the Clay Millennium problem. All results are
-  kernel-checked with the standard axioms only (propext, Classical.choice, Quot.sound) and no sorry.
+  subsingleton, that Nonempty (CE cl) and the Prop form are equivalent in both directions
+  without axioms (nonempty_ce_iff, rationalCounterexample_iff_nonempty_CE), that extracting CE
+  from the Prop form can be done with Classical.choice (ceOfCounterexample), and that uniformly,
+  in general, it needs choice because a uniform extraction already implies excluded middle
+  (Diaconescu). Under explicit hypotheses (a repository-local Encodable class on the pair sort
+  and a DecidablePred on the counterexample predicate) the extraction is choice-free
+  (ceOfCounterexampleComputable, with spec, irrel and eq_of_subsingleton results); this is a
+  conditional extraction that produces no counterexample. A toy instance shows the data in CE is
+  real. Diagnostic only: no counterexample fourfold or class is constructed, the Hodge conjecture
+  is neither proved nor disproved, and no claim is made on the Clay Millennium problem. All
+  results are kernel-checked with the standard axioms only (propext, Classical.choice,
+  Quot.sound) and no sorry.
