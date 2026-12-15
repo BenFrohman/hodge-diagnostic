@@ -24,15 +24,21 @@ def constructiveTargets : List Name :=
   [`HodgeDiagnostic.CE.toSigma_toCE, `HodgeDiagnostic.CESigma.toCE_toSigma,
    `HodgeDiagnostic.rationalCounterexample_subsingleton,
    `HodgeDiagnostic.CE.toRationalCounterexample, `HodgeDiagnostic.nonempty_ce_iff,
+   `HodgeDiagnostic.rationalCounterexample_iff_nonempty_CE,
    `HodgeDiagnostic.CE.toNegation, `HodgeDiagnostic.counterexample_to_negation,
    `HodgeDiagnostic.Toy.toy_rationalCounterexample,
    `HodgeDiagnostic.Toy.ceTrue_ne_ceFalse, `HodgeDiagnostic.Toy.toy_ce_not_subsingleton,
-   `HodgeDiagnostic.Toy.toy_counterexample_subsingleton]
+   `HodgeDiagnostic.Toy.toy_counterexample_subsingleton,
+   `HodgeDiagnostic.Encodable.search, `HodgeDiagnostic.Encodable.choose,
+   `HodgeDiagnostic.Encodable.choose_spec, `HodgeDiagnostic.ceOfCounterexampleComputable,
+   `HodgeDiagnostic.ceOfCounterexampleComputable_spec,
+   `HodgeDiagnostic.ceOfCounterexampleComputable_irrel]
 
 /-- Targets that must use exactly `Classical.choice` (plus possibly the other standard ones). -/
 def classicalTargets : List Name :=
   [`HodgeDiagnostic.negation_to_counterexample, `HodgeDiagnostic.counterexample_iff_negation,
-   `HodgeDiagnostic.ceOfCounterexample]
+   `HodgeDiagnostic.ceOfCounterexample,
+   `HodgeDiagnostic.ceOfCounterexampleComputable_eq_of_subsingleton]
 
 /-- Targets that use only `propext` / `Quot.sound` (Diaconescu), no choice. -/
 def diaconescuTargets : List Name :=

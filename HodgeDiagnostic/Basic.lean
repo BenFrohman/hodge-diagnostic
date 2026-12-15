@@ -92,6 +92,15 @@ theorem nonempty_ce_iff : Nonempty (CE cl) ↔ RationalCounterexample cl :=
   ⟨fun ⟨c⟩ => c.toRationalCounterexample,
    fun ⟨D, γ, p⟩ => ⟨⟨D, γ, p⟩⟩⟩
 
+/-- The same equivalence, oriented from the `Prop` form to the `Type` form.
+The forward direction eliminates the `Prop` existential into `Nonempty (CE cl)`, which is
+itself a `Prop`, so no choice is needed; the backward direction is `Nonempty.elim`.
+Constructive. -/
+theorem rationalCounterexample_iff_nonempty_CE :
+    RationalCounterexample cl ↔ Nonempty (CE cl) :=
+  ⟨fun ⟨D, γ, p⟩ => ⟨⟨D, γ, p⟩⟩,
+   fun h => h.elim fun c => c.toRationalCounterexample⟩
+
 /-- Constructive: a triple yields a function. -/
 theorem CE.toNegation (c : CE cl) : RationalHodgeNegation cl := by
   intro hHodge
