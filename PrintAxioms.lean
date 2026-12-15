@@ -5,7 +5,7 @@ Authors: Benjamin Stanley Frohman
   (ORCID 0009-0006-7068-3718; Independent Researcher, Texas, United States)
 
 Independent double-check of `VerifyAxioms.lean`: the built-in `#print axioms` command is run
-explicitly on each of the 16 explicit targets of `VerifyAxioms.lean`.
+explicitly on each of the 24 explicit targets of `VerifyAxioms.lean`.
 Run: lake env lean PrintAxioms.lean
 
 Prepared with AI assistance from Grok (a writing and checking aid). Benjamin Stanley
@@ -19,6 +19,7 @@ import HodgeDiagnostic
 #print axioms HodgeDiagnostic.rationalCounterexample_subsingleton
 #print axioms HodgeDiagnostic.CE.toRationalCounterexample
 #print axioms HodgeDiagnostic.nonempty_ce_iff
+#print axioms HodgeDiagnostic.rationalCounterexample_iff_nonempty_CE
 #print axioms HodgeDiagnostic.CE.toNegation
 #print axioms HodgeDiagnostic.counterexample_to_negation
 #print axioms HodgeDiagnostic.Toy.toy_rationalCounterexample
@@ -30,3 +31,10 @@ import HodgeDiagnostic
 #print axioms HodgeDiagnostic.ceOfCounterexample
 #print axioms HodgeDiagnostic.em_of_nonempty_extraction
 #print axioms HodgeDiagnostic.ce_extraction_implies_em
+#print axioms HodgeDiagnostic.Encodable.search
+#print axioms HodgeDiagnostic.Encodable.choose
+#print axioms HodgeDiagnostic.Encodable.choose_spec
+#print axioms HodgeDiagnostic.ceOfCounterexampleComputable
+#print axioms HodgeDiagnostic.ceOfCounterexampleComputable_spec
+#print axioms HodgeDiagnostic.ceOfCounterexampleComputable_irrel
+#print axioms HodgeDiagnostic.ceOfCounterexampleComputable_eq_of_subsingleton
