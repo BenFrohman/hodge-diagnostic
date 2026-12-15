@@ -69,4 +69,4 @@ The paper is licensed CC BY 4.0 (Zenodo record only; the repository tracks no pa
 
 ## Cite
 
-Benjamin Stanley Frohman, *Prop versus Type for a Schematic Rational Hodge Counterexample: A Kernel-Certified, Zero-Dependency Lean 4 Diagnostic*, Zenodo, 2026, DOI [10.5281/zenodo.25224146](https://doi.org/10.5281/zenodo.25224146). Source: https://github.com/BenFrohman/hodge-diagnostic, commit `5f73c21` (also cite the exact commit you use). See [CITATION.cff](CITATION.cff).
+Benjamin Stanley Frohman, *Prop versus Type for a Schematic Rational Hodge Counterexample: A Kernel-Certified, Zero-Dependency Lean 4 Diagnostic*, Zenodo, 2026, DOI [10.5281/zenodo.25224146](https://doi.org/10.5281/zenodo.25224146). Source: https://github.com/BenFrohman/hodge-diagnostic, commit `b8ad4d7` (also cite the exact commit you use). See [CITATION.cff](CITATION.cff).

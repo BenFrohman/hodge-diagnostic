@@ -71,9 +71,9 @@ theorem ce_extraction_implies_em
 /-!
 ## A computable extraction under explicit hypotheses
 
-The uniform extraction is impossible without excluded middle (above). It becomes possible when
-the search space is enumerable and the searched property is decidable: the first enumerated
-witness is then a canonical choice, and no choice axiom is used.
+Extraction can be done, and in general (uniformly) it needs choice: a uniform one implies excluded
+middle (above). Under explicit Encodable and DecidablePred hypotheses it is choice-free: when the
+search space is enumerable and the property decidable, the first enumerated witness is canonical.
 
 This package has no dependencies, so Mathlib's `Encodable` is not available; a minimal class of
 the same shape is defined below, with `Encodable.choose` the unbounded search for the least code
