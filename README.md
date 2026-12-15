@@ -29,15 +29,19 @@ Sorts: `RationalCounterexample cl : Prop`, `CE cl : Type`.
 | `rationalCounterexample_subsingleton` | any two proofs of the `Prop` form are equal (proof irrelevance) | none |
 | `CE.toRationalCounterexample`, `CE.toNegation` | a triple gives the existential statement and the function `RationalHodge → False` | none |
 | `nonempty_ce_iff` | `Nonempty (CE cl) ↔ RationalCounterexample cl` | none |
+| `rationalCounterexample_iff_nonempty_CE` | `RationalCounterexample cl ↔ Nonempty (CE cl)`, the same equivalence oriented from the `Prop` form; the forward direction eliminates the existential into the `Prop` `Nonempty (CE cl)`, so no choice is needed | none |
 | `counterexample_to_negation` | existential statement implies the function form | none |
 | `negation_to_counterexample`, `counterexample_iff_negation` | the function form implies the existential statement (the one classical step) | standard |
 | `ceOfCounterexample` | classical, noncomputable extraction `RationalCounterexample cl → CE cl` | `Classical.choice` |
+| `ceOfCounterexampleComputable` | conditional, choice-free extraction `RationalCounterexample cl → CE cl` under the explicit hypotheses `[Encodable (Σ D : Fourfold, HodgeClass D)]` and `[DecidablePred (fun s => ∀ z : Cycle s.1, cl s.1 z = s.2 → False)]` (the first enumerated counterexample, via `Encodable.choose`); `Encodable` is a minimal class defined in this repository, not Mathlib's; produces no counterexample | none |
+| `ceOfCounterexampleComputable_spec`, `ceOfCounterexampleComputable_irrel` | the computable extraction forgets back to the given proof, and does not depend on which proof is given | none |
+| `ceOfCounterexampleComputable_eq_of_subsingleton` | under `[Subsingleton (CE cl)]` the computable extraction equals `ceOfCounterexample` (the statement mentions `ceOfCounterexample`) | `Classical.choice` |
 | `em_of_nonempty_extraction` | Diaconescu: a uniform `∀ α : Type, Nonempty α → α` gives `p ∨ ¬p` | `propext`, `Quot.sound` |
 | `ce_extraction_implies_em` | a uniform `RationalCounterexample cl → CE cl`, for every choice of sorts and `cl`, gives `p ∨ ¬p` | `propext`, `Quot.sound` |
 | `Toy.toy_ce_not_subsingleton` vs `Toy.toy_counterexample_subsingleton` | on a toy instance (host sort `Bool`, empty cycle sort) `CE` has two distinct terms while the `Prop` form is a subsingleton | none |
 | `CE.toSigma_toCE`, `CESigma.toCE_toSigma` | `CE cl` and the dependent pair `Σ' D, Σ' γ, …` are interchangeable | none |
 
-The diagnostic in one line: a proof of `RationalCounterexample cl` forgets the host and the class, because `Exists` eliminates only into `Prop`. Recovering the triple `CE cl` from it is exactly a choice step, and a uniform recovery already implies excluded middle. The toy instance shows that the data in `CE` is real: two different triples map to the same proof.
+The diagnostic in one line: a proof of `RationalCounterexample cl` forgets the host and the class, because `Exists` eliminates only into `Prop`. Recovering the triple `CE cl` from it can be done (classically, `ceOfCounterexample`), and uniformly, in general, it needs choice: a uniform extraction already implies excluded middle. It is choice-free under explicit `Encodable` and `DecidablePred` hypotheses (`ceOfCounterexampleComputable`), a conditional extraction that produces no counterexample. The toy instance shows that the data in `CE` is real: two different triples map to the same proof.
 
 The toy instance is a sentinel, not a variety. Nothing here bears on the geometry of the Hodge conjecture. There is no `Semantics.lean` and no paper claim: the statements above are the Lean statements themselves.
 
