@@ -9,7 +9,7 @@
 
 Zero-dependency Lean 4 core package. It records, and proves, the exact type-theoretic difference between the two shapes of a rational Hodge counterexample: the `Prop`-valued existential `RationalCounterexample` and the `Type`-valued triple `CE`.
 
-**Status: diagnostic only.** This repository does not construct a counterexample fourfold or class, does not prove or disprove the Hodge conjecture, and makes no claim on the Clay Millennium problem. No term of `RationalCounterexample` or `CE` is supplied for any real variety. The sorts `Fourfold`, `HodgeClass`, `Cycle` and the map `cl` are schematic parameters.
+Diagnostic Lean 4 schema: no term of `RationalCounterexample` or `CE` is supplied for any concrete variety. The sorts `Fourfold`, `HodgeClass`, `Cycle` and the map `cl` are schematic parameters.
 
 Author: Benjamin Stanley Frohman (ORCID [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)), Independent Researcher, Texas, United States.
 
