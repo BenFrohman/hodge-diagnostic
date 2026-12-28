@@ -17,8 +17,8 @@ AI-assistance disclosure: this repository was prepared with AI assistance from G
 
 ## Where the names come from
 
-* `RationalCounterexample : Prop := ∃ D γ, ∀ z, cl D z = γ → False`, and `RationalHodge`, `RationalHodgeNegation`: the names and statements of `Disproof/Type.lean` in [HodgeDisproof](https://github.com/BenFrohman/HodgeDisproof), the repository of Zenodo record [10.5281/zenodo.23627612](https://doi.org/10.5281/zenodo.23627612) ("The Type of a Rational Hodge Counterexample").
-* `CE`: the ledger name, in [HODGE-DISPROOF](https://github.com/BenFrohman/HODGE-DISPROOF) (`docs/LEDGER_TERM.md`, `docs/TO_NEG.md`), for the triple `⟨D_bad, γ_bad, miss⟩`. Here it is the `structure CE` with fields `D`, `γ`, `miss`.
+* `RationalCounterexample : Prop := ∃ D γ, ∀ z, cl D z = γ → False`, and `RationalHodge`, `RationalHodgeNegation`: the names and statements of `Disproof/Type.lean` in [hodge-counterexample-type-lean](https://github.com/BenFrohman/hodge-counterexample-type-lean), the repository of Zenodo record [10.5281/zenodo.23627612](https://doi.org/10.5281/zenodo.23627612) ("The Type of a Rational Hodge Counterexample").
+* `CE`: the ledger name, in [hodge-counterexample-audit-schema](https://github.com/BenFrohman/hodge-counterexample-audit-schema) (`docs/LEDGER_TERM.md`, `docs/TO_NEG.md`), for the triple `⟨D_bad, γ_bad, miss⟩`. Here it is the `structure CE` with fields `D`, `γ`, `miss`.
 
 ## What is proved (all in `HodgeDiagnostic/`)
 
