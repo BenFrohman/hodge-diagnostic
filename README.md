@@ -1,5 +1,7 @@
 # hodge-diagnostic
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23627612.svg)](https://doi.org/10.5281/zenodo.23627612)
+
 [![ci](https://github.com/BenFrohman/hodge-diagnostic/actions/workflows/ci.yml/badge.svg)](https://github.com/BenFrohman/hodge-diagnostic/actions/workflows/ci.yml)
 [![Lean header](https://github.com/BenFrohman/hodge-diagnostic/actions/workflows/lean-header.yml/badge.svg)](https://github.com/BenFrohman/hodge-diagnostic/actions/workflows/lean-header.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -74,3 +76,7 @@ The paper is licensed CC BY 4.0 (Zenodo record only; the repository tracks no pa
 ## Cite
 
 Benjamin Stanley Frohman, *Prop versus Type for a Schematic Rational Hodge Counterexample: A Kernel-Certified, Zero-Dependency Lean 4 Diagnostic*, Zenodo, 2026, DOI [10.5281/zenodo.25224146](https://doi.org/10.5281/zenodo.25224146). Source: https://github.com/BenFrohman/hodge-diagnostic, commit `b8ad4d7` (also cite the exact commit you use). See [CITATION.cff](CITATION.cff).
+
+## Paper
+
+- Published Zenodo paper (10.5281/zenodo.23627612): [Frohman-Rational-Hodge-Disproof-Type.pdf](paper/Frohman-Rational-Hodge-Disproof-Type.pdf)
